@@ -1,4 +1,4 @@
-Most of the processing in an ActivityPub E2EE application happens at the client layer. However, ActivityPub servers are responsible for providing a few services to the clients.
+ActivityPub servers are responsible for providing a few services to the clients. However most of the processing in an ActivityPub E2EE application happens in the [client](https://github.com/swicg/activitypub-e2ee/wiki/Implementing-MLS-in-ActivityPub).
 
 # ActivityPub API
 
@@ -8,23 +8,23 @@ The ActivityPub API Task Force of the Social CG has a draft [Basic Profile](http
 
 # Delivery
 
-Some ActivityPub servers block `Create` activities with unrecognized `object` types. To support ActivityPub E2EE, these servers need to allow the [message types](https://swicg.github.io/activitypub-e2ee/mls#types) defined for MLS: `PublicMessage`, `PrivateMessage`, `KeyPackage`, `GroupInfo`, and `Welcome`.
+To support ActivityPub E2EE, servers need to allow the [message types](https://swicg.github.io/activitypub-e2ee/mls#types) defined for MLS: `PublicMessage`, `PrivateMessage`, `KeyPackage`, `GroupInfo`, and `Welcome`. Some ActivityPub servers block or do not allow `Create` activities with unrecognized `object` types.
 
 # Key package management
 
 To track key packages for an actor, the [keyPackages](https://swicg.github.io/activitypub-e2ee/mls#keyPackages) property is needed on the actor.
 
-The server can ship with `keyPackages` available by default. Alternatively, the server can allow a `Create` activity with a `Collection` object, plus an `Update` of the actor object to set the `keyPackages` property to the new collection value.
+The server can ship with `keyPackages` available by default. Alternatively the server can allow a `Create` activity with a `Collection` object, plus an `Update` of the actor object to set the `keyPackages` property to the new collection value.
 
 The `keyPackages` collection must be readable by the public.
 
 # `messages` collection
 
+The messages collection should only be readable by the actor.
+
 Clients can read the `inbox` of an actor to find all MLS-related messages. This can be inefficient, especially if MLS messages are sparse.
 
 The server should maintain a [messages](https://swicg.github.io/activitypub-e2ee/mls#messages) collection for the actor, where all received MLS-related messages are stored.
-
-The messages collection should only be readable by the actor.
 
 # conversation tracking
 
@@ -42,5 +42,4 @@ Supporting the [sse](https://swicg.github.io/activitypub-api/sse) feature for th
 
 # Typeahead search
 
-Supporting the [autocomplete](https://swicg.github.io/activitypub-api/autocomplete) feature can make inputing usernames for mentions or invitations much easier for clients.
-
+Supporting the [autocomplete](https://swicg.github.io/activitypub-api/autocomplete) feature in clients can make it much easier for the user to input usernames for mentions or invitations.
